@@ -1,4 +1,7 @@
 import math
+import sys
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from math42 import Vector, Matrix, angle_cos, linear_combination, lerp, cross_product
 
 class Color:
