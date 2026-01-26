@@ -205,13 +205,9 @@ This project maintains strict quality standards for military-level applications.
 - Follow established code standards
 - Document performance characteristics for CUDA implementations
 
-## License
-
-[Specify license as appropriate for your organization]
-
 ## Author
 
-Developed for military-level AI engineering applications.
+Otmane El Bourki
 
 ---
 
