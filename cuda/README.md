@@ -1,10 +1,10 @@
 # CUDA Matrix Operations Library
 
-High-performance GPU-accelerated linear algebra operations implemented in CUDA for military-level AI engineering applications.
+The CUDA version of the library. See the [main README](../README.md) for an overview.
 
 ## Overview
 
-This CUDA implementation provides GPU-accelerated versions of all vector and matrix operations, designed for maximum performance in computationally intensive AI workloads. All operations leverage NVIDIA GPU parallel processing capabilities.
+Element-wise operations, products, reductions and transposition run on the GPU. Determinant, inverse, trace, rank and row echelon form run on the CPU.
 
 ## Prerequisites
 
@@ -49,6 +49,14 @@ make run_tests
 ./test_cuda
 ```
 
+## Benchmark
+
+```bash
+make benchmark
+```
+
+Compares matrix multiplication on the GPU with one CPU core. See `benchmark.cu`.
+
 ## Architecture Support
 
 The build system supports multiple CUDA architectures:
@@ -62,10 +70,9 @@ To target a specific architecture, modify the `-arch` flags in the Makefile or `
 
 ## Performance Considerations
 
-- All operations use optimized CUDA kernels with appropriate block and thread configurations
-- Memory transfers between host and device are minimized
+- Every call copies its inputs to the GPU and the result back, so small inputs can be slower than on the CPU
 - Shared memory is utilized for reduction operations
-- Fast math operations are enabled for maximum performance
+- The build uses `--use_fast_math`, which trades some floating-point precision for speed
 
 ## API
 
