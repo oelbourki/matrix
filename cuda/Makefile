@@ -31,9 +31,14 @@ $(TARGET): $(OBJECTS)
 test: $(TARGET)
 	./$(TARGET)
 
+# Compare the GPU with one CPU core
+benchmark: matrix_ops.o benchmark.o
+	$(NVCC) $(NVCC_FLAGS) -o benchmark_cuda matrix_ops.o benchmark.o
+	./benchmark_cuda
+
 # Clean build artifacts
 clean:
-	rm -f $(TARGET) $(OBJECTS)
+	rm -f $(TARGET) $(OBJECTS) benchmark.o benchmark_cuda
 
 # Phony targets
-.PHONY: all test clean
+.PHONY: all test benchmark clean

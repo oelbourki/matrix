@@ -1,7 +1,7 @@
 """
 Matrix Operations Library - Python Implementation
 
-A high-performance linear algebra library for military-level AI engineering applications.
+Vectors and matrices in plain Python, without dependencies.
 """
 
 from .math42 import (
